@@ -1,0 +1,10 @@
+# Copy this file to .dev.vars for local testing (wrangler pages dev). .dev.vars is in .gitignore.
+# In production, set these in Cloudflare Pages -> Settings -> Variables and secrets.
+UPLOAD_CODE=choose-a-long-code
+GITHUB_TOKEN=github_pat_xxx
+GITHUB_REPO=your-name/your-repo
+GITHUB_BRANCH=main
+ANTHROPIC_API_KEY=sk-ant-xxx
+AI_DAILY_LIMIT=20
+AI_MONTHLY_LIMIT=150
+SECOND_LANGUAGE=Dutch

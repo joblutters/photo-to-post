@@ -1,0 +1,9 @@
+# Only used for local testing with `npm run dev`. In production, set the KV binding
+# (AI_BUDGET) in Cloudflare Pages -> Settings -> Bindings.
+name = "photo-to-post"
+pages_build_output_dir = "dist"
+compatibility_date = "2026-12-01"
+
+[[kv_namespaces]]
+binding = "AI_BUDGET"
+id = "local-only"

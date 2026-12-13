@@ -1,0 +1,19 @@
+{
+  "name": "photo-to-post",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "A photo and a few words in, a checked post and an approved translation out. Example of a small human-in-the-loop AI workflow on Cloudflare Pages with the Claude API.",
+  "license": "MIT",
+  "scripts": {
+    "build": "node tools/build.mjs",
+    "test": "node tools/test.mjs",
+    "dev": "npm run build && wrangler pages dev dist"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "1.20.0"
+  },
+  "devDependencies": {
+    "wrangler": "^4.0.0"
+  }
+}

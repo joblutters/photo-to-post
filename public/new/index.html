@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#0f766e">
+  <title>New post</title>
+  <!-- The "New post" page. Not linked from the site; protected by an upload code.
+       The photo is made smaller on the device and loses all its metadata (no GPS) before it is sent.
+       Logic: app.js, look: style.css, back end: functions/api/entry.js.
+       Add ?demo to the address to try the page without a server: nothing is sent, the answer is a placeholder. -->
+  <link rel="stylesheet" href="style.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <main>
+    <header class="top">
+      <span class="mark" aria-hidden="true"></span>
+      <h1>New post</h1>
+    </header>
+
+    <section class="card" id="loading"><p class="hint">One moment…</p></section>
+
+    <section class="card" id="closed" hidden><p id="closed-text">This page is closed.</p></section>
+
+    <form class="card" id="code-form" hidden>
+      <h2>Upload code</h2>
+      <label class="field">
+        <input id="code" type="password" autocomplete="current-password" required aria-label="Upload code">
+        <small>You only need to do this once on this device.</small>
+      </label>
+      <button type="submit" class="primary">Open</button>
+      <p class="error" role="alert"></p>
+    </form>
+
+    <form id="form" hidden novalidate>
+      <section class="card step">
+        <h2><span class="num">1</span> Photo</h2>
+        <label class="drop" for="photo">
+          <input id="photo" type="file" accept="image/*">
+          <img id="preview" alt="" hidden>
+          <span class="drop-text">Tap to choose a photo</span>
+        </label>
+        <small id="photo-note">The photo is made smaller and the location is removed before it is sent.</small>
+        <label class="field">Date <input id="date" type="date" required></label>
+      </section>
+
+      <section class="card step" id="write-box" hidden>
+        <h2><span class="num">2</span> What happened?</h2>
+        <label class="field">
+          <textarea id="notes" maxlength="600" placeholder="A few words about the photo" aria-label="What happened?"></textarea>
+          <small>A few words, in any language. You get a draft in English.</small>
+        </label>
+        <button type="button" class="ai" id="write">Write it</button>
+        <p class="error" role="alert" id="write-error"></p>
+      </section>
+
+      <section class="card step">
+        <h2><span class="num">3</span> Check the draft</h2>
+        <label class="field">Title <input id="title" type="text" maxlength="40" required autocomplete="off"></label>
+        <label class="field">Text <textarea id="text" maxlength="400" required></textarea></label>
+        <label class="field">Photo description
+          <input id="photoAlt" type="text" maxlength="150" required autocomplete="off">
+          <small>For people who can't see the photo.</small>
+        </label>
+        <button type="submit" class="primary" id="publish">Publish</button>
+        <small class="center">The English goes live. The translation waits for approval.</small>
+        <p class="error" role="alert" id="form-error"></p>
+      </section>
+    </form>
+
+    <section class="card done" id="done" hidden>
+      <span class="tick" aria-hidden="true"></span>
+      <h2>Published</h2>
+      <p id="done-text"></p>
+      <button type="button" class="secondary" id="again">Add another</button>
+    </section>
+  </main>
+</body>
+</html>

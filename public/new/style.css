@@ -1,0 +1,86 @@
+/* The look of the "New post" page. Plain CSS, no framework, no web fonts. Change the variables to make it yours. */
+:root {
+  --bg: #f4f6f8;
+  --card: #ffffff;
+  --ink: #111827;
+  --muted: #5f6b7a;
+  --line: #dde2e8;
+  --accent: #0f766e;
+  --accent-soft: #e3f2f0;
+  --error: #b42318;
+  --radius: 16px;
+}
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font: 16px/1.5 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+main { max-width: 32rem; margin: 0 auto; padding: 20px 16px 48px; display: grid; gap: 14px; }
+form { display: grid; gap: 14px; }
+
+.top { display: flex; align-items: center; gap: 10px; padding: 4px 4px 6px; }
+.top h1 { margin: 0; font-size: 1.6rem; letter-spacing: -0.02em; }
+.mark { width: 30px; height: 30px; border-radius: 9px; background: linear-gradient(135deg, var(--accent), #34d399); box-shadow: 0 4px 12px rgb(15 118 110 / 0.3); }
+
+.card {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 18px;
+  display: grid;
+  gap: 12px;
+  box-shadow: 0 1px 2px rgb(17 24 39 / 0.04), 0 8px 24px rgb(17 24 39 / 0.05);
+}
+.card h2 { margin: 0; font-size: 1.05rem; display: flex; align-items: center; gap: 10px; }
+.num {
+  display: inline-grid; place-items: center; width: 26px; height: 26px; border-radius: 50%;
+  background: var(--accent-soft); color: var(--accent); font-size: 0.85rem; font-weight: 700;
+}
+
+.field { display: grid; gap: 6px; font-weight: 600; font-size: 0.95rem; }
+small, .hint { color: var(--muted); font-weight: 400; font-size: 0.85rem; }
+.center { text-align: center; }
+
+input[type="text"], input[type="password"], input[type="date"], textarea {
+  width: 100%; font: inherit; font-weight: 400; color: var(--ink);
+  background: #fbfcfd; border: 1px solid var(--line); border-radius: 10px; padding: 11px 12px;
+  transition: border-color 0.15s, box-shadow 0.15s;
+}
+textarea { min-height: 96px; resize: vertical; }
+input:focus, textarea:focus { outline: none; border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-soft); background: #fff; }
+
+.drop {
+  position: relative; display: grid; place-items: center; min-height: 170px; overflow: hidden;
+  border: 2px dashed var(--line); border-radius: 12px; background: #fbfcfd; cursor: pointer;
+  color: var(--muted); font-weight: 600; transition: border-color 0.15s, background 0.15s;
+}
+.drop:hover { border-color: var(--accent); background: var(--accent-soft); }
+.drop input { position: absolute; inset: 0; opacity: 0; cursor: pointer; }
+.drop img { width: 100%; height: auto; display: block; }
+.drop img:not([hidden]) + .drop-text { display: none; }
+.drop:has(img:not([hidden])) { border-style: solid; min-height: 0; }
+
+button {
+  font: inherit; font-weight: 600; border-radius: 12px; padding: 13px 16px; cursor: pointer;
+  border: 1px solid transparent; transition: transform 0.05s, filter 0.15s, background 0.15s;
+}
+button:active { transform: translateY(1px); }
+button:disabled { opacity: 0.6; cursor: wait; }
+.primary { background: var(--accent); color: #fff; box-shadow: 0 6px 16px rgb(15 118 110 / 0.25); }
+.primary:hover { filter: brightness(1.08); }
+.ai { background: var(--ink); color: #fff; }
+.ai::before { content: "✦ "; color: #6ee7b7; }
+.ai:hover { filter: brightness(1.25); }
+.secondary { background: var(--card); color: var(--ink); border-color: var(--line); }
+
+.error { margin: 0; color: var(--error); font-size: 0.9rem; }
+.error:empty { display: none; }
+
+.done { text-align: center; justify-items: center; padding: 28px 18px; }
+.done p { margin: 0; color: var(--muted); }
+.tick { width: 52px; height: 52px; border-radius: 50%; background: var(--accent-soft); display: grid; place-items: center; }
+.tick::after { content: "✓"; color: var(--accent); font-size: 1.6rem; font-weight: 700; }
